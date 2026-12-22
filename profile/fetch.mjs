@@ -48,6 +48,9 @@ const { user } = await graphql(
       followers { totalCount }
       pullRequests { totalCount }
       issues { totalCount }
+      recent: pullRequests(first: 50, states: [OPEN, MERGED], orderBy: { field: CREATED_AT, direction: DESC }) {
+        nodes { title number state createdAt mergedAt repository { nameWithOwner isPrivate } }
+      }
       contributionsCollection {
         contributionYears
         contributionCalendar {
@@ -105,6 +108,21 @@ do {
 const levels = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
 const calendar = user.contributionsCollection.contributionCalendar;
 
+// The newest public pull requests, for the git log card. Closed ones and repeated titles are left out.
+const titles = new Set();
+const recent = user.recent.nodes
+  .filter((pr) => pr && !pr.repository.isPrivate)
+  .map((pr) => ({
+    message: pr.title.trim(),
+    repo: pr.repository.nameWithOwner,
+    number: pr.number,
+    state: pr.state.toLowerCase(),
+    date: (pr.mergedAt ?? pr.createdAt).slice(0, 10),
+  }))
+  .sort((a, b) => b.date.localeCompare(a.date) || b.number - a.number)
+  .filter((pr) => !titles.has(pr.message) && titles.add(pr.message))
+  .slice(0, 10);
+
 const data = {
   source: 'GitHub GraphQL API',
   fetchedAt: new Date().toISOString(),
@@ -122,6 +140,7 @@ const data = {
       w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount, level: levels[d.contributionLevel] })),
     ),
   },
+  recent,
   repos,
 };
 

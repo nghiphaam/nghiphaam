@@ -440,8 +440,19 @@ function header(theme) {
   return c;
 }
 
+// The newest pull requests from GitHub, then the last line of config.about as the first commit.
+// Without fetched pull requests, all the lines come from config.about.
+function aboutLines() {
+  if (!data.recent?.length) return config.about;
+  const first = config.about.slice(-1);
+  return data.recent
+    .slice(0, 4 - first.length)
+    .map((pr) => ({ message: pr.message, date: showDay(pr.date, true), detail: `${pr.repo} #${pr.number}, ${pr.state}` }))
+    .concat(first);
+}
+
 function about(theme) {
-  const list = config.about;
+  const list = aboutLines();
   const row = 66;
   const c = new Card({
     id: 'about', width: FULL, height: 118 + (list.length - 1) * row + 48, theme, loop: 12, build: 3,
@@ -465,6 +476,7 @@ function about(theme) {
     }
     const right = FULL - 36;
     const message = fit(item.message, right - textWidth(item.date, 21) - 28 - x, 24, 20);
+    if (item.detail) c.add(c.text(84 + textWidth('0000000 ', 24), y + 34, fit(item.detail, 900, 18).text, { size: 18, fill: c.colors.secondary, cls: c.at('fade', t + 0.3) }));
     c.add(
       c.text(x, y + 8, message.text, { size: message.size, cls: c.at('fade', t + 0.2) }).replace(/>(\w+(?:\([^)]*\))?:) /, `><tspan fill="${c.colors.secondary}">$1</tspan> `),
       c.text(right, y + 8, item.date, { size: 21, fill: c.colors.secondary, anchor: 'end', cls: c.at('fade', t + 0.3) }),
