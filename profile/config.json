@@ -1,0 +1,82 @@
+{
+  "username": "nghiphaam",
+  "name": "Nghi",
+  "role": "Developer",
+  "location": "Ninh Binh, VN",
+  "photo": {
+    "file": "profile/photo.png",
+    "crop": { "x": 0.08, "y": 0.03, "size": 0.8 },
+    "backgroundTolerance": 42,
+    "nightPanel": true
+  },
+  "about": [
+    { "message": "fix(update): re-apply spicetify on update", "date": "now" },
+    { "message": "feat(chess-assistant): move to Stockfish 19", "date": "Dec 2026" },
+    { "message": "perf(spicetify): ship faster file patching", "date": "Oct 2026" },
+    { "message": "init: join GitHub", "date": "2023" }
+  ],
+  "stack": [
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "HTML", "icon": "html5" },
+    { "name": "CSS", "icon": "css" },
+    { "name": "WebAssembly", "icon": "webassembly" },
+    { "name": "Go", "icon": "go" },
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "Objective-C", "icon": "objectivec" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Bash", "icon": "gnubash" },
+    { "name": "Make", "icon": "gnumake" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub", "icon": "github" },
+    { "name": "Actions", "icon": "githubactions" },
+    { "name": "Linux", "icon": "linux" },
+    { "name": "iOS", "icon": "ios" }
+  ],
+  "projects": [
+    {
+      "name": "A.C.A.S",
+      "url": "https://github.com/nghiphaam/A.C.A.S",
+      "description": "Open-source chess assistant that runs in the browser as a userscript.",
+      "language": "JavaScript",
+      "tags": ["fork", "chess", "userscript"]
+    },
+    {
+      "name": "spicetify-cli",
+      "url": "https://github.com/nghiphaam/spicetify-cli",
+      "description": "Command-line tool to customize the Spotify desktop client.",
+      "language": "JavaScript",
+      "tags": ["fork", "cli", "spotify"]
+    },
+    {
+      "name": "chess-assistant",
+      "url": "https://github.com/nghiphaam/chess-assistant",
+      "description": "Chess move assistant tweak for iOS with a bundled Stockfish engine.",
+      "language": "Logos",
+      "tags": ["fork", "ios", "stockfish"]
+    },
+    {
+      "name": "brave-core",
+      "url": "https://github.com/nghiphaam/brave-core",
+      "description": "Core engine for the Brave browser on mobile and desktop.",
+      "language": "C++",
+      "tags": ["fork", "browser", "chromium"]
+    }
+  ],
+  "links": [],
+  "languages": {
+    "includeForks": true,
+    "exclude": ["brave-core", "spotifix"],
+    "weight": "repo"
+  },
+  "colors": {
+    "light": {
+      "card": "#FFFFFF", "glow": "#F5F9FF", "extra": "#8C8AF7", "border": "#CFDDF0", "text": "#0A1838", "secondary": "#556788",
+      "squares": ["#E6EEF9", "#A6DAFF", "#4AABFF", "#1B6BF2", "#0B3FB5"]
+    },
+    "dark": {
+      "card": "#060D1E", "glow": "#09142D", "extra": "#8583F5", "border": "#162848", "text": "#EFF9FF", "secondary": "#8BA2C5",
+      "squares": ["#11203D", "#123A85", "#1C62D8", "#42A8FF", "#A5EEFF"]
+    }
+  }
+}
