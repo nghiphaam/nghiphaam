@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me, newest first: fix(update): re-apply spicetify on update (now); feat(chess-assistant): move to Stockfish 19 (Dec 2026); perf(spicetify): ship faster file patching (Oct 2026); init: join GitHub (2023)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me, newest first: fix(update): re-apply after updating (Dec 22, 2026); Update and improve Vietnamese translation (Dec 10, 2026); fix(patch): resolve appx path, regex replacement (Oct 24, 2026); init: join GitHub (2023)"></picture>
 </p>
 
 <p align="center">
@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats (sample data): Commits 640, PRs 48, Issues 21, Stars 90, Repos 14"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages (sample data): JavaScript 46%, Go 22%, Python 15%, CSS 10%, Shell 7%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: Commits 43, PRs 65, Issues 7, Stars 1, Repos 5"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 85%, Go 8%, CSS 3%, HTML 2%, Python 1%, Other 1%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions (sample data): 951 in the last year. Current streak 1 day. Longest streak in the last year 6 days, Jun 7 – Jun 12."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: 184 in the last year. Current streak 1 day. Longest streak in the last year 4 days, Apr 25 – Apr 28."></picture>
 </p>
 
 <p align="center">
