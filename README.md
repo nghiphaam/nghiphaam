@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: Commits 43, PRs 65, Issues 7, Stars 1, Repos 6"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 65%, C 11%, Go 6%, Objective-C 3%, HTML 3%, Other 12%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: Commits 44, PRs 65, Issues 7, Stars 1, Repos 6"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 54%, C 15%, Go 8%, Objective-C 5%, HTML 3%, Other 15%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: 186 in the last year. Current streak 2 days. Longest streak in the last year 4 days, Apr 25 – Apr 28."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: 187 in the last year. Current streak 3 days. Longest streak in the last year 4 days, Apr 25 – Apr 28."></picture>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nghiphaam/chess-assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="chess-assistant: Chess move assistant tweak for iOS with a bundled Stockfish engine. Logos. Tags: fork, ios, stockfish"></picture></a>
+  <a href="https://github.com/nghiphaam/LinuxRunner"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="LinuxRunner: Run ARM64 Linux and its desktop apps on iPhone and iPad. C. Tags: fork, ios, linux"></picture></a>
   <a href="https://github.com/nghiphaam/brave-core"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="brave-core: Core engine for the Brave browser on mobile and desktop. C++. Tags: fork, browser, chromium"></picture></a>
 </p>
 
