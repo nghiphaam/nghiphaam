@@ -11,7 +11,7 @@
   },
   "about": [
     { "message": "fix(update): re-apply spicetify on update", "date": "now" },
-    { "message": "feat(chess-assistant): move to Stockfish 19", "date": "Dec 2026" },
+    { "message": "Update and improve Vietnamese translation", "date": "Dec 2026" },
     { "message": "perf(spicetify): ship faster file patching", "date": "Oct 2026" },
     { "message": "init: join GitHub", "date": "2023" }
   ],
@@ -49,11 +49,11 @@
       "tags": ["fork", "cli", "spotify"]
     },
     {
-      "name": "chess-assistant",
-      "url": "https://github.com/nghiphaam/chess-assistant",
-      "description": "Chess move assistant tweak for iOS with a bundled Stockfish engine.",
-      "language": "Logos",
-      "tags": ["fork", "ios", "stockfish"]
+      "name": "LinuxRunner",
+      "url": "https://github.com/nghiphaam/LinuxRunner",
+      "description": "Run ARM64 Linux and its desktop apps on iPhone and iPad.",
+      "language": "C",
+      "tags": ["fork", "ios", "linux"]
     },
     {
       "name": "brave-core",

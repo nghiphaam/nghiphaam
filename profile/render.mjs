@@ -171,7 +171,8 @@ class Card {
     [3, 2, 1, 3].forEach((level, i) =>
       this.add(this.square(x + (i % 2) * 12, y - 19 + Math.floor(i / 2) * 12, 10, this.levels[level], { cls: this.at('pop', i * 0.06) })),
     );
-    this.add(this.text(x + 36, y, value, { size: 26, weight: 700, cls: this.at('fade', 0.1) }));
+    // Titles never move, so a card is never blank while its squares build.
+    this.add(this.text(x + 36, y, value, { size: 26, weight: 700 }));
   }
 
   sampleLabel() {
@@ -336,8 +337,9 @@ const showSpan = (days) =>
 
 // 100 squares, one per percent. Leftover percents go to the biggest remainders so the total is exactly 100.
 function languageShares() {
+  // The profile repo is left out: its code is this generator.
   const { includeForks = false, exclude = [], weight = 'bytes' } = config.languages ?? {};
-  const repos = data.repos.filter((r) => isSample || ((includeForks || !r.fork) && !exclude.includes(r.name) && Object.keys(r.languages).length));
+  const repos = data.repos.filter((r) => isSample || ((includeForks || !r.fork) && !exclude.includes(r.name) && r.name !== config.username && Object.keys(r.languages).length));
   const totals = new Map();
   for (const repo of repos) {
     const sum = weight === 'repo' ? Object.values(repo.languages).reduce((a, b) => a + b, 0) : 1;
@@ -432,10 +434,10 @@ function header(theme) {
   const role = fit(config.role, 780, 34, 24);
   c.add(
     c.square(x0, under + 34, 18, c.levels[3], { cls: c.at('pop', 2.6) }),
-    c.text(x0 + 32, under + 54, role.text, { size: role.size, weight: 700, cls: c.at('fade', 2.7) }),
+    c.text(x0 + 32, under + 54, role.text, { size: role.size, weight: 700 }),
     c.square(x0, under + 80, 18, c.levels[2], { cls: c.at('pop', 2.8) }),
-    c.text(x0 + 32, under + 97, fit(config.location, 440, 24).text, { size: 24, fill: c.colors.secondary, cls: c.at('fade', 2.9) }),
-    c.text(x0 + wide - step + size, under + 97, `@${config.username}`, { size: 24, fill: c.colors.secondary, anchor: 'end', cls: c.at('fade', 3) }),
+    c.text(x0 + 32, under + 97, fit(config.location, 440, 24).text, { size: 24, fill: c.colors.secondary }),
+    c.text(x0 + wide - step + size, under + 97, `@${config.username}`, { size: 24, fill: c.colors.secondary, anchor: 'end' }),
   );
   return c;
 }
@@ -659,12 +661,12 @@ function project(p, i, theme) {
     }),
   );
   const name = fit(p.name, 430, 30, 22);
-  c.add(c.text(32, 58, name.text, { size: name.size, weight: 700, cls: c.at('fade', 0.1 + i * 0.1) }));
+  c.add(c.text(32, 58, name.text, { size: name.size, weight: 700 }));
   wrap(p.description, 440, 20, 2).forEach((line, k) =>
-    c.add(c.text(32, 96 + k * 28, line, { size: 20, fill: c.colors.secondary, cls: c.at('fade', 0.35 + i * 0.1 + k * 0.12) })),
+    c.add(c.text(32, 96 + k * 28, line, { size: 20, fill: c.colors.secondary })),
   );
   const t = 0.8 + i * 0.1;
-  c.add(c.square(32, 160, 17, c.levels[3], { cls: c.at('pop', t) }), c.text(59, 175, p.language, { size: 19, cls: c.at('fade', t) }));
+  c.add(c.square(32, 160, 17, c.levels[3], { cls: c.at('pop', t) }), c.text(59, 175, p.language, { size: 19 }));
   const widths = p.tags.map((tag) => textWidth(tag, 17) + 22);
   let x = HALF - 32 - widths.reduce((a, b) => a + b + 8, -8);
   if (x < 59 + textWidth(p.language, 19) + 12) console.warn(`The tags on ${p.name} are too long for the card.`);
@@ -731,7 +733,11 @@ const picture = (card, width) =>
 const linked = (url, html) => `<a href="${esc(url)}">${html}</a>`;
 const block = (...items) => `<p align="center">\n  ${items.join('\n  ')}\n</p>`;
 
-const projects = config.projects.slice(0, 4);
+// A project of mine that is no longer public would lead visitors to a 404, so it is left out.
+const publicRepos = isSample ? null : new Set(data.repos.map((r) => `https://github.com/${config.username}/${r.name}`.toLowerCase()));
+const isGone = (p) => publicRepos && p.url.toLowerCase().startsWith(`https://github.com/${config.username}/`.toLowerCase()) && !publicRepos.has(p.url.toLowerCase().replace(/\/$/, ''));
+for (const p of config.projects.filter(isGone)) console.warn(`Left out ${p.name}: ${p.url} is not a public repo.`);
+const projects = config.projects.filter((p) => !isGone(p)).slice(0, 4);
 const links = config.links.filter((l) => l.url).slice(0, 4);
 const skipped = config.links.filter((l) => !l.url).map((l) => l.label);
 if (skipped.length) console.log(`Left out because config.json has no address for them: ${skipped.join(', ')}.`);

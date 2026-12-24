@@ -2,7 +2,8 @@ name: Profile cards
 
 on:
   schedule:
-    - cron: '17 1 * * *'
+    # Four times a day: GitHub often starts scheduled runs hours late.
+    - cron: '23 */6 * * *'
   workflow_dispatch:
   push:
     paths:
