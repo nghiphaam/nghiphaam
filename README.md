@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me, newest first: fix(update): re-apply after updating (Dec 22, 2026); Update and improve Vietnamese translation (Dec 10, 2026); fix(patch): resolve appx path, regex replacement (Oct 24, 2026); init: join GitHub (2023)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me, newest first: fix(update): re-apply after updating (Dec 31, 2026); Update and improve Vietnamese translation (Dec 10, 2026); fix(patch): resolve appx path, regex replacement (Oct 24, 2026); init: join GitHub (2023)"></picture>
 </p>
 
 <p align="center">
@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: Commits 44, PRs 65, Issues 7, Stars 1, Repos 6"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: Commits 45, PRs 65, Issues 7, Stars 1, Repos 6"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 54%, C 15%, Go 8%, Objective-C 5%, HTML 3%, Other 15%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: 180 in the last year. Current streak 0 days. Longest streak in the last year 4 days, Apr 25 – Apr 28."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: 181 in the last year. Current streak 1 day. Longest streak in the last year 4 days, Apr 25 – Apr 28."></picture>
 </p>
 
 <p align="center">
